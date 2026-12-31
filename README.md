@@ -1,6 +1,6 @@
 # SAS Studio
 
-**SAS Studio v3.0** · Small-angle X-ray and neutron scattering analysis with SasView models.
+**SAS Studio v3.2.1** · Small-angle X-ray and neutron scattering analysis with SasView models.
 
 ## Quick start
 

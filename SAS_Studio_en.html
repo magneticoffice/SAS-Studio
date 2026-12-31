@@ -267,7 +267,7 @@ details.ovl>div{position:absolute;z-index:40;left:0;top:calc(100% + 4px);backgro
 </head>
 <body>
 <header id="hdr">
-  <div class="brand"><b>SAS Studio</b><span data-i18n="subtitle"></span><span class="ver">v3.0</span></div>
+  <div class="brand"><b>SAS Studio</b><span data-i18n="subtitle"></span><span class="ver">v3.2.1</span></div>
   <div class="hdr-actions">
     <span id="radBadge" class="badge"></span>
     <button id="btnDlApp" data-i18n="dlApp"></button>
@@ -627,6 +627,8 @@ details.ovl>div{position:absolute;z-index:40;left:0;top:calc(100% + 4px);backgro
 </dialog>
 
 
+<script>/* A sandboxed embed may block dialogs: confirm() then returns false at once and the action would stop silently. Such a call counts as accepted. */
+(() => { const cf = window.confirm && window.confirm.bind(window); if (cf) window.confirm = m => { const t = performance.now(), r = cf(m); return r || (window.top !== window && performance.now() - t < 20); }; })();</script>
 <script id="labkit">
 /* LabKit 1.0 (2026-12-28) — shared module of the LabWeb programs: Origin-style interactive figures, export
    (PNG 72–1200 dpi, CSV, XLSX, DOCX, PPTX, PDF, ZIP), project files, local autosave, multi-core computing.
@@ -669,7 +671,7 @@ const cmap = (t, n) => { if (typeof n === 'function') return n(Math.min(1, Math.
 const IC = { ptr: 'M4 2l9 8-4 .6 2.4 4.6-2 1L7 11.6 4 14z', zbox: 'M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M8 5v6M5 8h6', zin: 'M7 2a5 5 0 100 10A5 5 0 007 2zM11 11l4 4M7 5v4M5 7h4', zout: 'M7 2a5 5 0 100 10A5 5 0 007 2zM11 11l4 4M5 7h4', home: 'M2 8l6-6 6 6M4 7v7h8V7', pan: 'M8 1v14M1 8h14M8 1L6 3M8 1l2 2M8 15l-2-2M8 15l2-2M1 8l2-2M1 8l2 2M15 8l-2-2M15 8l-2 2', lens: 'M7 2a5 5 0 100 10A5 5 0 007 2zM11 11l4 4M4.5 6a3 3 0 012-1.6', read: 'M8 1v5M8 10v5M1 8h5M10 8h5M8 7.5v1', text: 'M3 3h10M8 3v11M3 3v2M13 3v2M6 14h4', line: 'M2 14L14 2', arrow: 'M2 14L13 3M13 3H7.5M13 3v5.5', rect: 'M2 4h12v8H2z', oval: 'M8 4c4 0 6 2 6 4s-2 4-6 4-6-2-6-4 2-4 6-4z', hline: 'M1 8h3M6 8h4M12 8h3', vline: 'M8 1v3M8 6v4M8 12v3', grid: 'M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12', leg: 'M2 3h12v10H2zM4 6h3M9 6h3M4 10h3M9 10h3', undo: 'M6 3L2 7l4 4M2 7h7a4 4 0 010 8H7', redo: 'M10 3l4 4-4 4M14 7H7a4 4 0 000 8h2', fmt: 'M8 5.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM8 1v2.5M8 12.5V15M1 8h2.5M12.5 8H15M3 3l1.8 1.8M11.2 11.2L13 13M13 3l-1.8 1.8M4.8 11.2L3 13', del: 'M3 4h10M6 4V2h4v2M4 4l1 10h6l1-10', img: 'M2 3h12v10H2zM2 11l4-4 3 3 2-2 3 3M10.5 6h.1', csv: 'M8 2v8M5 7l3 3 3-3M2 13h12' };
 class Plot {
   constructor(box, id, name) { this.id = id; this.name = name || (() => id); this.S = S0(); this.un = []; this.re = []; this.tool = 'ptr'; plots.set(id, this); this.box = typeof box === 'string' ? document.getElementById(box) : box; this.box.classList.add('lk');
-    this.bar = h('div', { class: 'lk-bar', role: 'toolbar' }); this.cv = h('canvas', { class: 'lk-cv', tabindex: 0 }); this.tip = h('div', { class: 'lk-tip' }); this.rb = h('div', { class: 'lk-rb' }); this.wrap = h('div', { class: 'lk-wrap' }, this.cv, this.tip, this.rb); this.msg = h('div', { class: 'lk-msg' }); this.box.replaceChildren(this.bar, this.wrap, this.msg); this.buildBar(); this.bind(); let w0 = 0; new ResizeObserver(() => { const w = this.wrap.clientWidth; if (!w) w0 = 0; else if (Math.abs(w - w0) > 1 || this.late) { w0 = w; requestAnimationFrame(() => this.draw()); } }).observe(this.wrap); if (STY[id]) this.S = Object.assign(S0(), clone(STY[id])); }
+    this.bar = h('div', { class: 'lk-bar', role: 'toolbar' }); this.cv = h('canvas', { class: 'lk-cv', tabindex: 0 }); this.tip = h('div', { class: 'lk-tip' }); this.rb = h('div', { class: 'lk-rb' }); this.wrap = h('div', { class: 'lk-wrap' }, this.cv, this.tip, this.rb); this.msg = h('div', { class: 'lk-msg' }); this.box.replaceChildren(this.bar, this.wrap, this.msg); this.buildBar(); this.bind(); let w0 = 0, w1 = 0, t1 = 0; /* 捲軸出現／消失造成寬度來回時，停在較窄的一邊，避免每幀重畫 */ new ResizeObserver(() => { const w = this.wrap.clientWidth, t = performance.now(); if (!w) w0 = 0; else if (Math.abs(w - w0) > 1 || this.late) { if (!this.late && w > w0 && w - w0 < 40 && Math.abs(w - w1) <= 1 && t - t1 < 400) return; w1 = w0; w0 = w; t1 = t; requestAnimationFrame(() => this.draw()); } }).observe(this.wrap); if (STY[id]) this.S = Object.assign(S0(), clone(STY[id])); }
   set(spec) { this.sp = spec; this.room = 0; this.ex = 0; this.draw(); return this; }
   push() { this.un.push(JSON.stringify(this.S)); if (this.un.length > 60) this.un.shift(); this.re = []; }
   chg() { STY[this.id] = this.S; this.draw(); touch(); this.onChg && this.onChg(); }
@@ -717,7 +719,7 @@ class Plot {
       c.strokeStyle = a.color; c.fillStyle = a.color; c.lineWidth = a.w; c.setLineDash(DASH[a.dash] || []); c.beginPath(); if (a.t === 'rect') c.rect(x1, y1, x2 - x1, y2 - y1); else if (a.t === 'oval') c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.abs(x2 - x1) / 2, Math.abs(y2 - y1) / 2, 0, 0, 6.2832); else { c.moveTo(x1, y1); c.lineTo(x2, y2); } c.stroke(); c.setLineDash([]); if (a.t === 'arrow') { const q = Math.atan2(y2 - y1, x2 - x1), r = 5 + 2.5 * a.w; c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - r * Math.cos(q - .4), y2 - r * Math.sin(q - .4)); c.lineTo(x2 - r * Math.cos(q + .4), y2 - r * Math.sin(q + .4)); c.fill(); } H.push({ k: 'ann:' + a.id, seg: a.t === 'line' || a.t === 'arrow' ? [x1, y1, x2, y2] : null, b: [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)], z: 9 }); });
     if (live && this.sel) { const s = H.find(o => o.k === this.sel); if (s && s.b) { c.strokeStyle = '#2a78d6'; c.lineWidth = .8; c.setLineDash([3, 2]); c.strokeRect(s.b[0] - 2, s.b[1] - 2, s.b[2] + 4, s.b[3] + 4); c.setLineDash([]); } } return H; }
   audit() { const c = h('canvas'); c.width = c.height = 8; const T = [], G = this.g, H = this.paint(c.getContext('2d'), 1, false), t = H.filter(o => /^(xt|yt|leg|lab:|ann:)/.test(o.k) && !o.seg), hit = (a, b) => a[0] < b[0] + b[2] - 1 && b[0] < a[0] + a[2] - 1 && a[1] < b[1] + b[3] - 1 && b[1] < a[1] + a[3] - 1; const ax = H.filter(o => o.k === 'x' || o.k === 'y').map(o => o.k === 'y' ? { k: 'ynum', b: [o.b[0] + 4, o.b[1], o.b[2] - 14, o.b[3]] } : { k: 'xnum', b: [o.b[0], o.b[1] + 9, o.b[2], o.b[3] - 14] }), A0 = [...t, ...ax]; for (let i = 0; i < A0.length; i++) for (let j = i + 1; j < A0.length; j++) if (hit(A0[i].b, A0[j].b)) T.push(A0[i].k + ' × ' + A0[j].k); for (const o of t) { if (o.b[0] < -1 || o.b[1] < -1 || o.b[0] + o.b[2] > PG.w + (this.ex || 0) + 1 || o.b[1] + o.b[3] > PG.h + 1) T.push(o.k + ' outside page'); const n = this.D.filter(d => d[0] > o.b[0] && d[0] < o.b[0] + o.b[2] && d[1] > o.b[1] && d[1] < o.b[1] + o.b[3]).length; if (n) T.push(`${o.k} covers ${n} points`); } this.draw(); return T; }
-  draw() { if (!this.sp) return; const w = this.wrap.clientWidth; this.late = !w; if (!w) return; const d = window.devicePixelRatio || 1, W = PG.w + (this.ex || 0), k = w / W * d; this.k = w / W; this.cv.width = Math.round(W * k); this.cv.height = Math.round(PG.h * k); this.cv.style.height = PG.h * this.k + 'px'; this.grew = 0; this.H = this.paint(this.cv.getContext('2d'), k, true); this.hi = null; if (this.grew) this.draw(); }
+  draw(w = this.wrap.clientWidth) { if (!this.sp) return; this.late = !w; if (!w) return; const d = window.devicePixelRatio || 1, W = PG.w + (this.ex || 0), k = w / W * d; this.k = w / W; this.cv.width = Math.round(W * k); this.cv.height = Math.round(PG.h * k); this.cv.style.height = PG.h * this.k + 'px'; this.grew = 0; this.H = this.paint(this.cv.getContext('2d'), k, true); this.hi = null; if (this.grew) this.draw(w); }
   canvas(dpi = 300) { const c = h('canvas'), k = dpi / 72; const go = () => { this.grew = 0; c.width = Math.round((PG.w + (this.ex || 0)) * k); c.height = Math.round(PG.h * k); this.paint(c.getContext('2d'), k, false); }; go(); if (this.grew) go(); this.maps && this.wrap.clientWidth && this.draw(); return c; }
   png(dpi) { const c = this.canvas(dpi); return pngBlob(c, dpi); }
   rows() { const s = (this.sp.series || []).filter((q, i) => this.ser(q, i).show), xt = plain(this.S.x.title ?? this.sp.x?.title ?? 'x'), yt = plain(this.S.y.title ?? this.sp.y?.title ?? 'y'), sp = t => { const m = t.match(/^(.*?)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$/); return m ? [m[1], m[2]] : [t, '']; }, R = [[], [], []], n = Math.max(0, ...s.map(q => q.x.length)); s.forEach(q => { const [a, b] = sp(xt), [u, v] = sp(yt), nm = plain(q.name || q.id); R[0].push(a, u); R[1].push(b, v); R[2].push(nm, nm); if (q.e) { R[0].push('Error'); R[1].push(v); R[2].push(nm + ' (1σ)'); } }); for (let j = 0; j < n; j++) R.push(s.flatMap(q => [q.x[j] ?? '', q.y[j] ?? '', ...(q.e ? [q.e[j] ?? ''] : [])])); return this.sp.data ? this.sp.data() : R; }
@@ -762,7 +764,9 @@ function panel(P, key, ev) { closePanel(); const S = P.S, sp = P.sp; let first =
   else if (key.startsWith('ann:')) { P.push(); first = false; const a = P.own(key.slice(4)); T = L('物件', 'Object'); B = [sec(T, a.t === 'text' ? [txt(L('文字', 'Text'), a.text, v => a.text = v, 1), font(a.f)] : [col(L('顏色', 'Colour'), a.color, v => a.color = v), num(L('粗細', 'Width'), a.w, nz(v => a.w = v)), dash(a.dash, v => a.dash = v)], h('button', { type: 'button', onclick: () => { P.sel = key; P.act('del'); } }, L('刪除', 'Delete')))]; }
   else if (key.startsWith('ref:')) { T = L('參考線', 'Reference line'); B = [refS(key[4])]; }
   else { T = L('圖面', 'Figure'); B = [gridS(), refS('x'), refS('y'), sec(L('曲線（點選編輯）', 'Curves (click to edit)'), (sp.series || []).map(s => h('button', { type: 'button', onclick: () => panel(P, 'ser:' + s.id) }, plain(s.name || s.id)))), sec(L('圖面', 'Figure'), col(L('背景', 'Background'), S.bg, v => S.bg = v), h('button', { type: 'button', onclick: () => { P.push(); P.S = S0(); P.chg(); closePanel(); } }, L('全部恢復規範預設', 'Reset to the style guide')))]; }
-  PN = h('div', { class: 'lk-pn', role: 'dialog', 'data-no-i18n': '' }, h('header', {}, h('b', {}, T), h('button', { type: 'button', 'aria-label': L('關閉', 'Close'), onclick: () => { P.sel = null; P.draw(); closePanel(); } }, '×')), ...B); const hd = PN.firstChild; hd.onpointerdown = e => { if (e.target.tagName === 'BUTTON') return; const r = PN.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; hd.setPointerCapture(e.pointerId); hd.onpointermove = q => { PN.style.left = q.clientX - dx + 'px'; PN.style.top = q.clientY - dy + 'px'; PN.style.right = 'auto'; PN.style.bottom = 'auto'; }; hd.onpointerup = () => { hd.onpointermove = null; }; }; document.body.append(PN); }
+  PN = h('div', { class: 'lk-pn', role: 'dialog', 'data-no-i18n': '' }, h('header', {}, h('b', {}, T), h('button', { type: 'button', 'aria-label': L('關閉', 'Close'), onclick: () => { P.sel = null; P.draw(); closePanel(); } }, L('✕ 關閉視窗', '✕ Close'))), ...B); const hd = PN.firstChild; hd.onpointerdown = e => { if (e.target.tagName === 'BUTTON') return; const x0 = PN.offsetLeft, y0 = PN.offsetTop, cx = e.clientX, cy = e.clientY; hd.setPointerCapture(e.pointerId); hd.onpointermove = q => { PN.style.left = x0 + q.clientX - cx + 'px'; PN.style.top = y0 + q.clientY - cy + 'px'; }; hd.onpointerup = () => { hd.onpointermove = null; }; }; PN.lkP = P; if (getComputedStyle(P.box).position === 'static') P.box.style.position = 'relative'; P.box.append(PN); midPanel(); }
+// the panel sits in the middle of its figure and moves with it, independent of the length of the page or of an embedding frame
+function midPanel() { const W = PN.lkP.wrap, w = W.clientWidth, H = W.clientHeight; PN.style.width = Math.min(360, w - 12) + 'px'; PN.style.maxHeight = Math.max(300, H - 16) + 'px'; PN.style.left = W.offsetLeft + Math.max(6, (w - PN.offsetWidth) / 2) + 'px'; PN.style.top = W.offsetTop + (H - PN.offsetHeight) / 2 + 'px'; }
 /* ===== files ===== */
 const enc = new TextEncoder(), CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c; } return t; })(), crc = u => { let c = ~0; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
 const u8 = async d => typeof d === 'string' ? enc.encode(d) : d instanceof Blob ? new Uint8Array(await d.arrayBuffer()) : d;
@@ -805,12 +809,26 @@ async function onW(k, src, f, T, sh, i0, out, prog) { if (CP.src !== src) wk(src
 let lock = Promise.resolve(); function run(...a) { const p = lock.then(() => run1(...a)); lock = p.catch(() => {}); return p; } // one job at a time: the workers are shared
 async function run1(src, f, T, sh, prog) { const out = new Array(T.length); let i = 0, t1 = 0, dn = 0; const fn = globalThis[f] || (run1.c = run1.c || {})[f] || (run1.c[f] = new Function(src + `;return ${f}`)()), pr = () => prog && prog(++dn, T.length); CP.last = { src, f, T, sh }; const one = async () => { const t = performance.now(); out[i] = await fn(T[i], sh); i++; pr(); t1 = performance.now() - t; await new Promise(r => setTimeout(r, 0)); }; if (CP.mode !== 'multi' || !CP.ok) await one(); if (CP.mode !== 'one' && CP.ok && CP.hw > 1 && T.length - i > 1 && (CP.mode === 'multi' || (T.length - i) * t1 > 150)) { const k = Math.min(T.length - i, CP.best || Math.max(2, CP.hw - 1)); try { const n = T.length - i, ms = await onW(k, src, f, T, sh, i, out, pr); CP.now = { k, sp: t1 ? n * t1 / ms : 0 }; compUI(); return out; } catch (e) { if (e.message !== 'worker') throw e; CP.ok = false; dn = i; } } while (i < T.length) await one(); CP.now = { k: 1 }; compUI(); return out; }
 async function speed() { const q = CP.last; if (!q) return L('請先執行一次計算', 'Run a calculation first'); const r = {}; let c = [1]; for (let k = 2; k < CP.hw; k *= 2) c.push(k); if (CP.hw > 1) c.push(CP.hw); for (const k of c) { const T = Array.from({ length: Math.max(3, 2 * k) }, (_, i) => q.T[i % q.T.length]); await onW(k, q.src, q.f, T.slice(0, k), q.sh, 0, []); r[k] = T.length / await onW(k, q.src, q.f, T, q.sh, 0, []); } CP.log = r; CP.best = c.reduce((a, b) => r[b] > r[a] * 1.05 ? b : a); compUI(); return ''; }
-function compUI() { const E = UI.cp && document.getElementById(UI.cp); if (!E) return; E.classList.add('lk'); const m = h('span', { class: 'lk-msg' }), n = CP.now; m.textContent = L(`偵測到 ${CP.hw} 個邏輯核心`, `${CP.hw} logical cores`) + (n ? L(`；上次使用 ${n.k} 執行緒`, `; last run used ${n.k} thread(s)`) + (n.sp > 1.05 ? L(`，約 ${n.sp.toFixed(1)} 倍速`, `, about ${n.sp.toFixed(1)}×`) : '') : '') + (CP.ok ? '' : L('；瀏覽器不允許背景執行緒', '; background threads are blocked')); const s = h('select', { onchange: e => { CP.mode = e.target.value; try { localStorage.setItem('lk_cp', CP.mode); } catch { } } }, [['auto', L('自動（選最快）', 'Automatic (fastest)')], ['one', L('單執行緒', 'Single thread')], ['multi', L('多核心', 'Multi-core')]].map(([v, t]) => h('option', { value: v, selected: v === CP.mode }, t))); E.replaceChildren(h('div', { class: 'lk-r' }, h('label', {}, L('運算方式 ', 'Computing '), s), h('button', { type: 'button', class: 'lk-b', onclick: async e => { m.textContent = L('測速中…', 'Testing…'); e.target.disabled = true; try { const t = await speed(); if (t) { m.textContent = t; e.target.disabled = false; } } catch (x) { m.textContent = x.message; e.target.disabled = false; } } }, L('重新測速', 'Speed test')), m), CP.log ? h('table', { class: 'lk-tb' }, Object.keys(CP.log).map(k => h('tr', {}, h('td', {}, L(`${k} 執行緒`, `${k} thread(s)`)), h('td', {}, (CP.log[k] / CP.log[1]).toFixed(2) + '×'), h('td', { style: 'width:50%' }, h('div', { style: `height:8px;border-radius:4px;background:var(--lk-a);width:${100 * CP.log[k] / Math.max(...Object.values(CP.log))}%` }))))) : ''); }
-const CSS = '.lk{--lk-a:#2a78d6}.lk-bar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:3px;border:1px solid #c9d0da;border-bottom:0;background:#eef1f6;border-radius:6px 6px 0 0}.lk-bar button{width:30px;height:30px;min-height:30px;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:#1e2a44;cursor:pointer;display:grid;place-items:center;font:600 11px Arial,sans-serif}.lk-bar button.lk-t{width:auto;padding:0 7px;border-color:#b9c3d1;background:#fff}.lk-bar button:hover{background:#dbe4f0}.lk-bar button.on{background:#fff;border-color:var(--lk-a);color:var(--lk-a)}.lk-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.lk-bar select{width:auto;min-height:30px;height:30px;padding:0 4px;font-size:12px;border:1px solid #b9c3d1;border-radius:4px;background:#fff;color:#1e2a44}.lk-sep{width:1px;height:20px;background:#c3ccd8;margin:0 3px}.lk-wrap{position:relative;border:1px solid #c9d0da;border-radius:0 0 6px 6px;overflow:hidden;background:#fff}.lk-cv{display:block;width:100%;outline-offset:-2px;touch-action:pan-y}.lk-tip{position:absolute;display:none;pointer-events:none;background:#14171c;color:#fff;font:13px Arial,sans-serif;padding:4px 8px;border-radius:5px;white-space:pre;z-index:3}.lk-rb{position:absolute;display:none;pointer-events:none;border:1.5px dashed #e0115f}.lk-msg{font-size:13px;opacity:.8;margin:4px 0;min-height:1em}.lk-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.lk-r label{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0}.lk-r select,.lk-r input{width:auto}.lk-b{min-height:38px;padding:0 13px;border:1px solid #b9c3d1;border-radius:8px;background:#fff;color:#1e2a44;font-weight:600;cursor:pointer}.lk-b.pri{background:var(--lk-a);border-color:var(--lk-a);color:#fff}.lk-b:disabled{opacity:.5}.lk-tb td{font-size:13px;padding:3px 6px}.lk-pn{position:fixed;right:14px;bottom:14px;z-index:9999;width:min(360px,calc(100vw - 28px));max-height:78vh;overflow:auto;background:#fff;color:#14171c;border:1px solid #aab4c2;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.28);font:14px/1.4 Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}.lk-pn header{all:unset;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#1e2a44;color:#fff;padding:7px 12px;cursor:move;z-index:1}.lk-pn header button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;min-height:30px;padding:0 6px}.lk-pn details{margin:0;padding:4px 12px;border-bottom:1px solid #e3e6ea}.lk-pn summary{cursor:pointer;font-weight:700;padding:4px 0}.lk-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:4px 0 8px}.lk-pn label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#4d535c;margin:0}.lk-pn *{box-sizing:border-box}.lk-pn input,.lk-pn select,.lk-pn textarea{width:100%;min-height:32px;padding:4px 6px;border:1px solid #c3ccd8;border-radius:5px;background:#fff;color:#14171c;font-size:14px}.lk-pn input[type=checkbox]{width:18px;min-height:18px}.lk-pn .lk-g>button{min-height:34px;border:1px solid #b9c3d1;border-radius:6px;background:#f4f6f9;color:#14171c;cursor:pointer}.lk-full{grid-column:1/-1}.lk-gk{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.lk-gk button{width:24px;height:24px;min-height:24px;padding:0;border:1px solid #d5dbe4;border-radius:4px;background:#fafbfc;color:#14171c;cursor:pointer;font:14px "Times New Roman",serif}';
-function init(o) { A = Object.assign(A, o); if (o.name) { A.name0 = o.name; A.name = () => A.nm || A.name0() || 'data'; } document.head.append(h('style', { html: CSS })); if (o.compute) UI.cp = o.compute; document.addEventListener('change', e => { if (!e.target.closest('.lk-pn')) touch(); }, true); }
+const cpMode = () => ({ auto: L('自動', 'automatic'), one: L('單執行緒', '1 thread'), multi: L('多核心', 'multi-core') })[CP.mode] || CP.mode;
+function cpHead() { // button in the page header with a panel, so that the choice is visible on every tab
+  const H = UI.cpAt && document.querySelector(UI.cpAt); if (!H) return; if (!UI.cpb || !UI.cpb.isConnected) { if (UI.cpp) UI.cpp.remove(); const b = UI.cpb = h('button', { type: 'button', class: 'lk-cpb', 'data-no-i18n': '', translate: 'no' }), p = UI.cpp = h('div', { class: 'lk-cpp lk', 'data-no-i18n': '', translate: 'no' }, UI.cpq = h('div', {}), UI.cpn = h('p', {})); p.hidden = true; H.append(b); document.body.append(p);
+    b.onclick = () => { p.hidden = !p.hidden; if (p.hidden) return; compUI(); const r = b.getBoundingClientRect(), w = Math.min(430, innerWidth - 16); p.style.width = w + 'px'; p.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px'; p.style.top = Math.min(r.bottom + 6, innerHeight - 60) + 'px'; };
+    document.addEventListener('pointerdown', e => { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) p.hidden = true; }, true); }
+  UI.cpb.textContent = '⚙ ' + L('運算方式：', 'Computing: ') + cpMode() + (CP.now ? ` · ${CP.now.k}/${CP.hw}` : ''); UI.cpb.title = L(`偵測到 ${CP.hw} 個邏輯核心`, `${CP.hw} logical cores`) + (CP.now ? L(`；上次使用 ${CP.now.k} 執行緒`, `; last run used ${CP.now.k} thread(s)`) : ''); UI.cpn.textContent = UI.cpNote ? L(...UI.cpNote) : ''; }
+function compUI() { cpHead(); for (const E of [UI.cp && document.getElementById(UI.cp), UI.cpq]) if (E) compBox(E); }
+function compBox(E) { E.classList.add('lk'); const m = h('span', { class: 'lk-msg' }), n = CP.now; m.textContent = L(`偵測到 ${CP.hw} 個邏輯核心`, `${CP.hw} logical cores`) + (n ? L(`；上次使用 ${n.k} 執行緒`, `; last run used ${n.k} thread(s)`) + (n.sp > 1.05 ? L(`，約 ${n.sp.toFixed(1)} 倍速`, `, about ${n.sp.toFixed(1)}×`) : '') : '') + (CP.ok ? '' : L('；瀏覽器不允許背景執行緒', '; background threads are blocked')); const s = h('select', { onchange: e => { CP.mode = e.target.value; try { localStorage.setItem('lk_cp', CP.mode); } catch { } compUI(); } }, [['auto', L('自動（選最快）', 'Automatic (fastest)')], ['one', L('單執行緒', 'Single thread')], ['multi', L('多核心', 'Multi-core')]].map(([v, t]) => h('option', { value: v, selected: v === CP.mode }, t))); E.replaceChildren(h('div', { class: 'lk-r' }, h('label', {}, L('運算方式 ', 'Computing '), s), h('button', { type: 'button', class: 'lk-b', onclick: async e => { m.textContent = L('測速中…', 'Testing…'); e.target.disabled = true; try { const t = await speed(); if (t) { m.textContent = t; e.target.disabled = false; } } catch (x) { m.textContent = x.message; e.target.disabled = false; } } }, L('重新測速', 'Speed test')), m), CP.log ? h('table', { class: 'lk-tb' }, Object.keys(CP.log).map(k => h('tr', {}, h('td', {}, L(`${k} 執行緒`, `${k} thread(s)`)), h('td', {}, (CP.log[k] / CP.log[1]).toFixed(2) + '×'), h('td', { style: 'width:50%' }, h('div', { style: `height:8px;border-radius:4px;background:var(--lk-a);width:${100 * CP.log[k] / Math.max(...Object.values(CP.log))}%` }))))) : ''); }
+const CSS = '.lk-cpb{width:auto;flex:none;min-height:30px;padding:4px 10px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;font:600 13px Arial,"Microsoft JhengHei",sans-serif;white-space:nowrap;cursor:pointer}.lk-cpp{position:fixed;z-index:9999;box-sizing:border-box;padding:10px 12px;border:1px solid #9fb0c8;border-radius:9px;background:#fff;color:#14171c;box-shadow:0 8px 28px rgba(0,0,0,.35);font:14px Arial,"Microsoft JhengHei",sans-serif;text-align:left}.lk-cpp[hidden]{display:none}.lk-cpp p{margin:6px 0 0;font-size:13px;color:#3c4656}.lk-cpp select{width:auto;color:#14171c;background:#fff}.lk-cpp label,.lk-cpp .lk-msg{color:#14171c}.lk{--lk-a:#2a78d6}.lk-bar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:3px;border:1px solid #c9d0da;border-bottom:0;background:#eef1f6;border-radius:6px 6px 0 0}.lk-bar button{width:30px;height:30px;min-height:30px;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:#1e2a44;cursor:pointer;display:grid;place-items:center;font:600 11px Arial,sans-serif}.lk-bar button.lk-t{width:auto;padding:0 7px;border-color:#b9c3d1;background:#fff}.lk-bar button:hover{background:#dbe4f0}.lk-bar button.on{background:#fff;border-color:var(--lk-a);color:var(--lk-a)}.lk-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.lk-bar select{width:auto;min-height:30px;height:30px;padding:0 4px;font-size:12px;border:1px solid #b9c3d1;border-radius:4px;background:#fff;color:#1e2a44}.lk-sep{width:1px;height:20px;background:#c3ccd8;margin:0 3px}.lk-wrap{position:relative;border:1px solid #c9d0da;border-radius:0 0 6px 6px;overflow:hidden;background:#fff}.lk-cv{display:block;width:100%;outline-offset:-2px;touch-action:pan-y}.lk-tip{position:absolute;display:none;pointer-events:none;background:#14171c;color:#fff;font:13px Arial,sans-serif;padding:4px 8px;border-radius:5px;white-space:pre;z-index:3}.lk-rb{position:absolute;display:none;pointer-events:none;border:1.5px dashed #e0115f}.lk-msg{font-size:13px;opacity:.8;margin:4px 0;min-height:1em}.lk-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.lk-r label{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0}.lk-r select,.lk-r input{width:auto}.lk-b{min-height:38px;padding:0 13px;border:1px solid #b9c3d1;border-radius:8px;background:#fff;color:#1e2a44;font-weight:600;cursor:pointer}.lk-b.pri{background:var(--lk-a);border-color:var(--lk-a);color:#fff}.lk-b:disabled{opacity:.5}.lk-tb td{font-size:13px;padding:3px 6px}.lk-pn{position:absolute;z-index:50;text-align:left;overflow:auto;background:#fff;color:#14171c;border:1px solid #aab4c2;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.28);font:14px/1.4 Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}.lk-pn header{all:unset;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#1e2a44;color:#fff;padding:7px 12px;cursor:move;z-index:1}.lk-pn header{gap:8px}.lk-pn header b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk-pn header button{width:auto;flex:none;background:#fff;border:0;border-radius:6px;color:#b3261e;font:700 14px Arial,"Microsoft JhengHei",sans-serif;white-space:nowrap;cursor:pointer;min-height:30px;padding:0 10px}.lk-pn header button:hover{background:#b3261e;color:#fff}.lk-pn details{margin:0;padding:4px 12px;border-bottom:1px solid #e3e6ea}.lk-pn summary{cursor:pointer;font-weight:700;padding:4px 0}.lk-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:4px 0 8px}.lk-pn label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#4d535c;margin:0}.lk-pn *{box-sizing:border-box}.lk-pn input,.lk-pn select,.lk-pn textarea{width:100%;min-height:32px;padding:4px 6px;border:1px solid #c3ccd8;border-radius:5px;background:#fff;color:#14171c;font-size:14px}.lk-pn input[type=checkbox]{width:18px;min-height:18px}.lk-pn .lk-g>button{min-height:34px;border:1px solid #b9c3d1;border-radius:6px;background:#f4f6f9;color:#14171c;cursor:pointer}.lk-full{grid-column:1/-1}.lk-gk{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.lk-gk button{width:24px;height:24px;min-height:24px;padding:0;border:1px solid #d5dbe4;border-radius:4px;background:#fafbfc;color:#14171c;cursor:pointer;font:14px "Times New Roman",serif}';
+function init(o) { A = Object.assign(A, o); if (o.name) { A.name0 = o.name; A.name = () => A.nm || A.name0() || 'data'; } document.head.append(h('style', { html: CSS })); if (o.compute) UI.cp = o.compute; if (o.cpAt) { UI.cpAt = o.cpAt; UI.cpNote = o.cpNote; setTimeout(compUI, 0); } document.addEventListener('change', e => { if (!e.target.closest('.lk-pn')) touch(); }, true); }
 async function restore() { if (A.noAuto || !opt.on) return false; try { const j = await idb(s => s.get('auto')); if (j) { await load(j); return true; } } catch { } return false; }
 return { init, mount, ui, Plot, plots, panel, save, pjName, zip, xlsx, docx, pptx, pdf, csvBlob, pngBlob, project, load, restore, autosave, touch, compute: run, speed, cmap, clean, h, esc, S0, PG, PAL, CP, compUI };
 })();
+</script>
+<script>
+/* 換變數後，前一個變數的手動範圍、刻度間距與軸標題不再適用：清除該軸設定（圖上的「復原」可取回）。
+   只回應使用者的操作；開啟專案檔不會觸發，存檔的格式照舊保留。 */
+(() => { const MAP = {'#seqY': [['Sequence', 'y']], '#seqOverlayList': [['Sequence', 'y']], '#plotMode': [['IQ', 'x'], ['IQ', 'y'], ['Residual', 'x']]};
+  document.addEventListener('change', e => { const t = e.target; if (!t || !t.closest) return; const done = new Set(); for (const s in MAP) { if (!t.closest(s)) continue;
+    for (const [id, k] of MAP[s]) { const P = LabKit.plots.get(id), a = P && P.S[k]; if (!a || (a.min === '' && a.max === '' && a.step === '' && a.title == null)) continue; if (!done.has(P)) { P.push(); done.add(P); } Object.assign(a, {min: '', max: '', step: '', title: null}); P.chg(); } } }, true); })();
 </script>
 <script>
 /* ===== SasView sasmodels library (90 models) ported to JavaScript =====
@@ -7445,6 +7463,9 @@ function svAverages(name, qArr, pars, pd, erMode){ const key=svKey(name,pars,pd,
   const o=SV_NAN; SV_NAN=false; const A=svFormAverages(name,qArr,pars,pd,erMode); SV_MEMO.push({key, q:Float64Array.from(qArr), A, nan:SV_NAN}); SV_NAN=SV_NAN||o; if (SV_MEMO.length>10) SV_MEMO.shift(); return A; }
 /* resolution grid: 15 Gauss–Legendre points in ±2.5σ at Q > 0, renormalised per point; null = no smearing */
 function sasGrid(qArr, sm, dqArr){ const useD = dqArr && dqArr.length===qArr.length; if (!(sm>0) && !useD) return null; const RN=RES_Q.x.length, n=qArr.length, qq=new Float64Array(n*RN), ww=new Float64Array(n*RN);
+  if (useD && dqArr.some(v=>v<0)){ // slit: I(q) = (1/L)·∫₀ᴸ I(√(q²+u²)) du, points spaced logarithmically beyond u ≈ q/2
+    const SN=160, Q=new Float64Array(n*SN), W=new Float64Array(n*SN); for (let i=0;i<n;i++){ const q0=qArr[i], L=dqArr[i]<0?-dqArr[i]:0, a=q0/2, T=Math.log(1+L/a); let u0=0;
+      for (let k=0;k<SN;k++){ if (!L){ Q[i*SN+k]=q0; W[i*SN+k]=1/SN; continue; } const u1=a*(Math.exp(T*(k+1)/SN)-1), u=a*(Math.exp(T*(k+0.5)/SN)-1); Q[i*SN+k]=Math.sqrt(q0*q0+u*u); W[i*SN+k]=(u1-u0)/L; u0=u1; } } return {qq:Q,ww:W,RN:SN}; }
   for (let i=0;i<n;i++){ const q0=qArr[i], sg = useD ? (dqArr[i]>0 ? dqArr[i] : 0) : sm*q0/2.354820045; let wsum=0;
     for (let k=0;k<RN;k++){ const qk=q0+sg*RES_Q.x[k]; const ok = qk>q0*0.02; qq[i*RN+k]= ok ? qk : q0; const w = ok ? RES_Q.w[k] : 0; ww[i*RN+k]=w; wsum+=w; }
     for (let k=0;k<RN;k++) ww[i*RN+k]/=wsum; } return {qq,ww,RN}; }
@@ -14354,7 +14375,7 @@ const effWeight = ds => S.weighting==='auto' ? (ds && ds.hasE ? 'data' : 'rel') 
 
 
 /* per-point resolution σ(Q) array for a dataset (only when the user opts in) */
-const resFor = ds => (S.useDq && ds && ds.dq && ds.dq.some(v=>v>0)) ? ds.dq : null;
+const resFor = ds => (S.useDq && ds && ds.dq && ds.dq.some(v=>v>0||v<0)) ? ds.dq : null;
 
 function solveLinear(A, b){ // Gauss-Jordan with partial pivoting; returns null if singular
   const n = b.length, M = A.map((r,i)=>r.slice().concat([b[i]]));
@@ -15394,7 +15415,7 @@ async function lmFit(ds, opts={}){
       if (cn<chi){ const rel=(chi-cn)/Math.max(chi,1e-300); pv=pn; r=rn; chi=cn; lambda=Math.max(lambda/10,1e-12); improved=true; if (rel<1e-9) status='converged'; break; }
       lambda*=10; if (lambda>1e12) break;
     }
-    if (opts.onIter) opts.onIter(iter, chi/(N-m));
+    if (opts.onIter) opts.onIter(iter, chi/(N-m), pv, keys);
     if (!improved || status==='converged'){ if (status!=='stopped') status='converged'; break; }
     await sleep0();
   }
@@ -15460,11 +15481,13 @@ const snapshot = () => ({key:stateKey(), pm:JSON.parse(JSON.stringify(ensurePmap
 function restoreSnapshot(sn){ S.pmap[sn.key]=JSON.parse(JSON.stringify(sn.pm), jsonInfRev); S.pd[S.model]=sn.pd; }
 const jsonInf = (k,v)=> (typeof v==='number' && !isFinite(v)) ? (v>0?'Infinity':'-Infinity') : v;
 const jsonInfRev = (k,v)=> v==='Infinity'?Infinity : v==='-Infinity'?-Infinity : v;
+/* figure and parameter values during a fit: at most about one fifth of the time goes into drawing */
+function liveFit(){ let next=0; return (pv,keys)=>{ const a=performance.now(); if (a<next) return; const pm=ensurePmap(); keys.forEach((k,j)=>{ if (pm[k]) pm[k].v=pv[j]; }); try { syncParamInputs(); updateAll(); } catch(e){ console.error(e); } const b=performance.now(); next=b+Math.max(40,4*(b-a)); }; }
 async function runFit(){
   const ds=activeDS(), st=$('fitStatus');
   if (!ds){ st.className='status bad'; st.textContent=t('needData'); toast(t('needData')); return; }
-  preFitSnapshot=snapshot(); STOP=false; setBusy(true); st.className='status run'; st.textContent=t('fitting');
-  const res=await lmFit(ds,{onIter:(it,c)=>{ st.textContent=`${t('fitting')} ${t('iter')} ${it+1}, χ²ᵣ = ${fmt(c,5)}`; $('fitProg').style.width=`${Math.min(100,(it+1)/S.maxIter*100)}%`; }});
+  preFitSnapshot=snapshot(); STOP=false; setBusy(true); st.className='status run'; st.textContent=t('fitting'); const live=liveFit();
+  const res=await lmFit(ds,{onIter:(it,c,pv,keys)=>{ live(pv,keys); st.textContent=`${t('fitting')} ${t('iter')} ${it+1}, χ²ᵣ = ${fmt(c,5)}`; $('fitProg').style.width=`${Math.min(100,(it+1)/S.maxIter*100)}%`; }});
   setBusy(false); $('fitProg').style.width='100%';
   if (res.error){ st.className='status bad'; st.textContent=res.error; toast(res.error); return; }
   applyFitResult(res, ds);
@@ -15504,13 +15527,13 @@ async function runSeq(){
   const st=$('seqStatus'); let list=S.datasets.filter(d=>d.inSeq);
   if (!list.length){ st.className='status bad'; st.textContent=t('noSeqSel'); toast(t('noSeqSel')); return; }
   if (S.seqSort) list=list.slice().sort((a,b)=>(a.cond??Infinity)-(b.cond??Infinity));
-  const init=snapshot(); STOP=false; setBusy(true); const out=[];
+  const init=snapshot(), live=liveFit(); STOP=false; setBusy(true); const out=[];
   for (let i=0;i<list.length;i++){
     if (STOP) break; const ds=list[i];
     if (!S.seqPrev || i===0){ const pm=ensurePmap(); for (const k in init.pm) if (pm[k]) pm[k].v=init.pm[k].v; }
     st.className='status run'; st.textContent=`${t('seqRun')} ${i+1}/${list.length}: ${ds.name}`; $('seqProg').style.width=`${i/list.length*100}%`;
     S.active=S.datasets.indexOf(ds);
-    const res=await lmFit(ds,{}); if (res.error){ out.push({error:res.error}); continue; }
+    const res=await lmFit(ds,{onIter:(it,c,pv,keys)=>live(pv,keys)}); if (res.error){ out.push({error:res.error}); continue; }
     applyFitResult(res, ds);
     const pm=ensurePmap(), vals={}, errs={}; for (const k in pm){ vals[k]=pm[k].v; errs[k]=res.keys.includes(k)?pm[k].err:null; }
     out.push({name:ds.name, cond:ds.cond, vals, errs, chi2r:res.chi2r, R:res.R, keys:res.keys}); updateAll(); await sleep0();
@@ -15559,7 +15582,7 @@ function buildSeqOverlay(){
   const opts=[...R.keys,'chi2r']; if (R.rows.some(r=>r.vals.radius!=null)) opts.push('D=2R');
   S.seqYs=(S.seqYs||[]).filter(k=>opts.includes(k));
   box.innerHTML=opts.map(k=>`<label><input type="checkbox" value="${k}" ${k===S.seqY?'checked disabled':(S.seqYs.includes(k)?'checked':'')}> ${seqLabel(k)}</label>`).join('');
-  box.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{ const set=new Set(S.seqYs); if (cb.checked) set.add(cb.value); else set.delete(cb.value); S.seqYs=[...set]; $('seqOverlayN').textContent=S.seqYs.length?`(+${S.seqYs.length})`:''; drawSeq(); markDirty(); });
+  box.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{ const set=new Set(S.seqYs); if (cb.checked) set.add(cb.value); else set.delete(cb.value); S.seqYs=[...set]; $('seqOverlayN').textContent=S.seqYs.length?`(+${S.seqYs.length})`:''; drawSeq(); kMirror(); markDirty(); });
   $('seqOverlayN').textContent=S.seqYs.length?`(+${S.seqYs.length})`:'';
 }
 
@@ -15612,7 +15635,7 @@ function exportSeq(){
 }
 const kitName=()=>{ const d=activeDS()||S.datasets[0]; return LabKit.clean((S.datasets.length>1&&d?d.name.replace(/\.[^.]+$/,'')+'_series':d?d.name.replace(/\.[^.]+$/,''):S.model)); };
 async function kitReport(l){ if (!S.datasets.length) return null; const keep=LANG; LANG=l; try { const M=await analysisModel([]), out=[]; for (const b of M.blocks){ if (b.t==='h1') out.push({h1:b.text}); else if (b.t==='h2') out.push({h:b.text}); else if (b.t==='meta'||b.t==='p') out.push({p:b.text}); else if (b.t==='kv') out.push({table:[[l==='en'?'Item':'項目',l==='en'?'Value':'內容'],...b.rows.map(q=>q.map(String))]}); else if (b.t==='table') out.push({table:[b.head.map(String),...b.rows.map(q=>q.map(String))]}); else if (b.t==='fig'){ const im=await loadImg(b.src); if (!im) continue; const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; c.getContext('2d').drawImage(im,0,0); out.push({fig:c, cap:b.cap}); } } const el=$('rpStatus'); if (el) el.textContent=''; return out; } finally { LANG=keep; } }
-function kitInit(){ LabKit.init({app:'SAS', ver:APP_VERSION, noAuto:true, compute:'compBox', lang:()=>LANG, name:kitName, getState:()=>JSON.parse(projectText()), setState:o=>loadProject(JSON.stringify(o)), report:kitReport}); LabKit.mount('ioBox'); LabKit.compUI&&LabKit.compUI(); window.__ev=c=>eval(c); }
+function kitInit(){ LabKit.init({cpAt:'#hdr .hdr-actions',cpNote:['多核心用於計算量大的模型（依參數與 Q 分工）。不使用 GPU（需要雙精度）。','Several cores are used for models that take long to evaluate (split by parameter and Q). No GPU (double precision is needed).'],app:'SAS', ver:APP_VERSION, noAuto:true, compute:'compBox', lang:()=>LANG, name:kitName, getState:()=>JSON.parse(projectText()), setState:o=>loadProject(JSON.stringify(o)), report:kitReport}); LabKit.mount('ioBox'); LabKit.compUI&&LabKit.compUI(); window.__ev=c=>eval(c); }
 function projectText(){ const o=JSON.parse(JSON.stringify(S, jsonInf)); o._app='SAS Studio'; o._ver=APP_VERSION; o.lang=LANG; return JSON.stringify(o); }
 function saveProject(){ download(LabKit.pjName(), projectText()); toast(t('projSaved')); }
 function loadProject(text){
@@ -15724,7 +15747,7 @@ function init(){
   drop.addEventListener('drop',e=>handleFiles(e.dataTransfer.files));
   $('btnExample').addEventListener('click',loadExample);
   $('btnClear').addEventListener('click', async ()=>{ if (!S.datasets.length && !S.seqResults){ toast(t('cleared')); return; } if (!(await appConfirm(t('confirmClear'), {title:t('confirmClearT'), ok:t('confirmOk'), danger:true}))) return; clearAllData(); });
-  $('condName').addEventListener('input',e=>{ S.condName=e.target.value; renderSeqTable(); drawSeq(); });
+  $('condName').addEventListener('input',e=>{ S.condName=e.target.value; renderSeqTable(); drawSeq(); kMirror(); });
   $('btnSaveProj').addEventListener('click',saveProject); $('btnLoadProj').addEventListener('click',()=>$('projIn').click());
   $('projIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ loadProject(rd.result); }catch(err){ toast('JSON error: '+err.message); } }; rd.readAsText(f); e.target.value=''; });
   $('modelSearch').addEventListener('input',()=>{ buildModelSelect(); const sel=$('modelSel'); if (sel.value!==S.model && sel.options.length){ S.model=sel.value; onModelChanged(); } });
@@ -15752,7 +15775,7 @@ function init(){
   $('btnSeqAll').addEventListener('click',()=>{ S.datasets.forEach(d=>d.inSeq=true); renderDatasets(); });
   $('btnSeqNone').addEventListener('click',()=>{ S.datasets.forEach(d=>d.inSeq=false); renderDatasets(); });
   $('btnSeq').addEventListener('click',runSeq); $('btnExportSeq').addEventListener('click',exportSeq);
-  $('seqY').addEventListener('change',e=>{ S.seqY=e.target.value; buildSeqOverlay(); drawSeq(); });
+  $('seqY').addEventListener('change',e=>{ S.seqY=e.target.value; buildSeqOverlay(); drawSeq(); kMirror(); });
   $('btnSeqPng').addEventListener('click',()=>openExportDlg('seq'));
   $('plotMode').addEventListener('change',e=>{ S.plotMode=e.target.value; plot.zoom=null; for (const nm of ['main','overlay','stack','wf']){ const st=plotStyle(nm); st.xaxis.min=st.xaxis.max=st.yaxis.min=st.yaxis.max=null; } scheduleUpdate(); });
   $('showErr').addEventListener('change',e=>{ S.showErr=e.target.checked; scheduleUpdate(); });
@@ -16287,9 +16310,9 @@ function addSvDataset(name, q, I, dI, dQ, unit, meta){
   const x=[], y=[], e=[], dx=[]; let hasE=!!dI, hasDx=!!dQ;
   for (let i=0;i<q.length;i++){ const a=+q[i], b=+I[i]; if (!isFinite(a)||!isFinite(b)) continue; x.push(a); y.push(b);
     if (dI){ const c=+dI[i]; e.push(c>0?c:NaN); if (!(c>0)) hasE=hasE&&false; }
-    if (dQ){ const c=+dQ[i]; dx.push(c>0?c:NaN); } }
+    if (dQ){ const c=+dQ[i]; dx.push(c>0||c<0?c:NaN); } }
   if (hasE && e.every(v=>!(v>0))) hasE=false;
-  if (hasDx && dx.every(v=>!(v>0))) hasDx=false;
+  if (hasDx && dx.every(v=>!(v>0||v<0))) hasDx=false;
   const ds = addDataset(name, {x, y, e: hasE?e:null, dx: hasDx?dx:null}, unit, meta && meta.cond!=null ? meta.cond : undefined);
   if (meta){ ds.meta = Object.assign({}, meta); delete ds.meta.cond; }
   return ds;
@@ -16320,7 +16343,7 @@ function parseCanSasXML(text, fname){
       const q=[], I=[], dI=[], dQ=[]; let qu='', hasDI=false, hasDQ=false;
       for (const r of rows){ const Q=xmlChild(r,'Q'), II=xmlChild(r,'I'); if (!Q||!II) continue;
         if (!qu) qu=Q.getAttribute('unit')||''; q.push(parseFloat(Q.textContent)); I.push(parseFloat(II.textContent));
-        const e=xmlChild(r,'Idev'), d=xmlChild(r,'Qdev'); dI.push(e?parseFloat(e.textContent):NaN); dQ.push(d?parseFloat(d.textContent):NaN);
+        const e=xmlChild(r,'Idev'), d=xmlChild(r,'Qdev'); dI.push(e?parseFloat(e.textContent):NaN); const sl=xmlChild(r,'dQl'), sv=sl?parseFloat(sl.textContent):0; dQ.push(sv>0?-sv:d?parseFloat(d.textContent):NaN); if (sv>0) hasDQ=true;
         if (e) hasDI=true; if (d) hasDQ=true; }
       if (!q.length) return;
       const f=qUnitFactor(qu); const unit = f===0.1 ? 'qnm' : 'qA';
@@ -16344,6 +16367,7 @@ function pageFromOldXML(fp){
   page.q_range_min=[a('qmin')]; page.q_range_max=[a('qmax')];
   page.weighting=[ a('dI_noweight')==='True'?'0' : a('dI_sqrdata')==='True'?'2' : a('dI_idata')==='True'?'3' : '1' ];
   page.polydisperse_params=[a('enable_disp')==='True'?'True':'False'];
+  if (a('enable_smearer')==='True') page.smearing=['1'];
   if (a('pinhole_smearer')==='True'){ const p=parseFloat(a('dx_percent') ?? a('dx_max') ?? a('dx_min')); page.smearing=['1']; page.smearing_max=[isFinite(p)?String(p):'None']; }
   const mf=a('multi_factor'); if (mf && mf!=='None') page.multiplicity=[mf];
   const disp = {}; const dispNode=[...attrs.children].find(c=>c.localName==='disp_obj_dict');
@@ -16464,7 +16488,7 @@ function parseSasViewJSON(o){
     const sm=D.sample||{}; if (sm.thickness!=null && isFinite(sm.thickness)) meta.thickness=+sm.thickness; if (sm.temperature!=null && isFinite(sm.temperature)) meta.temperature=+sm.temperature;
     if (sm.name||sm.ID) meta.sampleName=sm.name||sm.ID;
     const so=D.source||{}; if (so.radiation) meta.radiation=so.radiation; if (so.wavelength!=null && isFinite(so.wavelength)) meta.wavelength=+so.wavelength;
-    out.datasets.push({name:D.name||D.filename||key, q:x, I:y, dI:ndarr(D.dy), dQ:ndarr(D.dx), unit, meta, _id:D.id||key});
+    out.datasets.push({name:D.name||D.filename||key, q:x, I:y, dI:ndarr(D.dy), dQ:(l=>l && l.some(z=>z>0) ? Array.from(l,z=>-z) : ndarr(D.dx))(ndarr(D.dxl)), unit, meta, _id:D.id||key});
     idIndex[D.id||key]=out.datasets.length-1; idIndex[key]=out.datasets.length-1;
     const pages = v.fit_params ? (Array.isArray(v.fit_params)?v.fit_params:[v.fit_params]) : [];
     for (const p of pages) if (p && typeof p==='object') out.pages.push(Object.assign({}, p, {_dsIndex: out.datasets.length-1}));
@@ -16556,13 +16580,13 @@ function integrateSvResult(res, fname){
   if (!res.datasets.length && !res.pages.length){ toast(t('svNoData')+fname, 3000); return added; }
   if (res.pages && res.pages.length){
     let firstIdx=null, info=null;
-    for (const p of res.pages){
+    for (const p of [...res.pages].reverse()){ // the page of the first data set comes last: its Q range and settings belong to the figure shown
       const idxs = p._dsIndexes || (p._dsIndex!=null && p._dsIndex>=0 ? [p._dsIndex] : []);
       const hasDq = idxs.some(i=>added[i] && added[i].dq);
       try { info=applySasViewPage(p, {hasDq}); } catch(e){ toast(e.message, 3500); continue; }
       const pm=ensurePmap(), vals={}, errs={}; for (const k in pm){ vals[k]=pm[k].v; errs[k]=pm[k].err; }
       const keys=Object.keys(pm).filter(k=>pm[k].fit && (!k.startsWith('pd.') || (pdState()[k.slice(3)]||{}).on));
-      for (const i of idxs){ const ds=added[i]; if (!ds) continue; if (firstIdx==null) firstIdx=i;
+      for (const i of idxs){ const ds=added[i]; if (!ds) continue; firstIdx = firstIdx==null ? i : Math.min(firstIdx,i);
         ds.fit={key:stateKey(), vals:Object.assign({},vals), errs:Object.assign({},errs), pd:JSON.parse(JSON.stringify(pdState())), res:{chi2r:NaN, N:ds.q.length, R:NaN, keys, wmode:effWeight(ds), iter:0, status:'imported'}}; }
     }
     if (info){ initControlsFromState(); $('modelSearch').value=''; buildModelSelect(); $('modelSel').value=S.model; renderParams();
@@ -16671,7 +16695,7 @@ function svData1D(ds, opts={}){
   const isData = opts.isData!==false;
   const x = opts.x || ds.q, y = opts.y || ds.I;
   const dy = opts.dy !== undefined ? opts.dy : (ds.hasE ? ds.E : null);
-  const dx = opts.dx !== undefined ? opts.dx : (ds.dq || null);
+  const slit = ds.dq && ds.dq.some(v=>v<0) ? ds.dq.map(v=>v<0?-v:0) : null, dx = slit ? null : opts.dx !== undefined ? opts.dx : (ds.dq || null);
   const m = ds.meta || {}, name = opts.name || ds.name;
   const id = opts.id || svDataId(ds);
   const v = { __type__:'View', x:Array.from(x), y:Array.from(y), dx: dx?Array.from(dx,v=>isFinite(v)?v:0):null, dy: dy?Array.from(dy,v=>isFinite(v)?v:0):null,
@@ -16679,7 +16703,7 @@ function svData1D(ds, opts={}){
     funcx:{__type__:'function'}, funcy:{__type__:'function'}, funcdx:{__type__:'function'}, funcdy:{__type__:'function'}, xLabel:'', yLabel:'' };
   const D = {
     __type__:'Data1D', _xaxis:'Q', _xunit:'A^{-1}', _yaxis:'Intensity', _yunit: m.yunit || 'cm^{-1}',
-    collimation:[], custom_color:null, detector:[], dx: dx?ND(dx):null, dxl:null, dxw:null, dy: dy?ND(dy):ND(new Array(x.length).fill(0)),
+    collimation:[], custom_color:null, detector:[], dx: dx?ND(dx):null, dxl: slit?ND(slit):null, dxw: slit?ND(slit.map(()=>0)):null, dy: dy?ND(dy):ND(new Array(x.length).fill(0)),
     errors:[], filename: isData ? ds.name : '', group_id: svDataId(ds), hide_error:false, id, instrument: m.instrument||'', interactive:true, isSesans:false,
     is_data:isData, label:'data', list_group_id:[], markersize:3, meta_data:{loader:'SAS Studio'}, name, notes:[`Exported by SAS Studio ${APP_VERSION}`],
     path: ds.name, plot_role: isData ? 1 : 2, process:[], run: m.run ? [String(m.run)] : [], run_name:{},
@@ -16744,7 +16768,7 @@ function pasteSasViewParams(){
 function canSasEntry(ds, title, q, I, dI, dQ, extra=''){
   const m=ds.meta||{}; let h=`  <SASentry name="${escXml(title)}">\n    <Title>${escXml(title)}</Title>\n    <Run>${escXml(m.run||ds.name)}</Run>\n    <SASdata>\n`;
   for (let i=0;i<q.length;i++){ if (!isFinite(q[i])||!isFinite(I[i])) continue;
-    h+=`      <Idata><Q unit="1/A">${q[i]}</Q><I unit="1/cm">${I[i]}</I>${dI&&isFinite(dI[i])&&dI[i]>0?`<Idev unit="1/cm">${dI[i]}</Idev>`:''}${dQ&&isFinite(dQ[i])&&dQ[i]>0?`<Qdev unit="1/A">${dQ[i]}</Qdev>`:''}</Idata>\n`; }
+    h+=`      <Idata><Q unit="1/A">${q[i]}</Q><I unit="1/cm">${I[i]}</I>${dI&&isFinite(dI[i])&&dI[i]>0?`<Idev unit="1/cm">${dI[i]}</Idev>`:''}${dQ&&isFinite(dQ[i])&&dQ[i]>0?`<Qdev unit="1/A">${dQ[i]}</Qdev>`:dQ&&dQ[i]<0?`<dQw unit="1/A">0</dQw><dQl unit="1/A">${-dQ[i]}</dQl>`:''}</Idata>\n`; }
   h+=`    </SASdata>\n    <SASsample name="${escXml(m.sampleName||'')}">\n      <ID>${escXml(m.sampleName||ds.name)}</ID>\n`;
   if (m.thickness!=null) h+=`      <thickness unit="mm">${m.thickness}</thickness>\n`;
   if (m.transmission!=null) h+=`      <transmission>${m.transmission}</transmission>\n`;
@@ -17149,7 +17173,7 @@ function rpDS(){ const r=rpState(); return S.datasets.find(d=>d.id===r.dsId) || 
 function rpFormulas(){ const pm=ensurePmap(), out=[]; for (const k in pm){ const o=pm[k]; if (o.formula) out.push(`${k}: ${o.formula}${o.dens?` (${o.dens} g/cm³)`:''}`); } return out.join('; '); }
 function rpContrast(){ const pm=ensurePmap(); const pairs=[['sld','sld_solvent'],['sld_core','sld_solvent'],['sld_particle','sld_solvent']];
   for (const [a,b] of pairs) if (pm[a] && pm[b]) return fmt(pm[a].v-pm[b].v,4); return ''; }
-function rpResText(ds){ if (S.useDq && ds && ds.dq) return LANG==='zh'?'逐點 ΔQ（取自資料檔，σ）':'per-point ΔQ from data file (σ)'; return S.smear>0 ? `ΔQ/Q = ${S.smear}% (FWHM, ${LANG==='zh'?'高斯':'Gaussian'})` : ''; }
+function rpResText(ds){ if (S.useDq && ds && ds.dq && ds.dq.some(v=>v<0)) return (LANG==='zh'?'狹縫模糊 ΔQ_l = ':'slit smearing ΔQ_l = ')+(-Math.min(...ds.dq.filter(isFinite)))+' Å⁻¹'; if (S.useDq && ds && ds.dq) return LANG==='zh'?'逐點 ΔQ（取自資料檔，σ）':'per-point ΔQ from data file (σ)'; return S.smear>0 ? `ΔQ/Q = ${S.smear}% (FWHM, ${LANG==='zh'?'高斯':'Gaussian'})` : ''; }
 function rpModelVolume(){ const pm=ensurePmap(), v=k=>pm[k]?pm[k].v:null; let V=null;
   if (S.model==='sphere') V=4/3*Math.PI*v('radius')**3; else if (S.model==='core_shell_sphere') V=4/3*Math.PI*(v('radius')+v('thickness'))**3;
   else if (S.model==='cylinder') V=Math.PI*v('radius')**2*v('length'); else if (S.model==='ellipsoid') V=4/3*Math.PI*v('radius_polar')*v('radius_equatorial')**2;
