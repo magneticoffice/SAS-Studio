@@ -1,8 +1,8 @@
 # SAS Studio
 
-**SAS Studio v3.2.1** · Small-angle X-ray and neutron scattering analysis with SasView models.
+**SAS Studio v5.0.0** · Small-angle X-ray and neutron scattering analysis with SasView models.
 
-**Updated 2027-01-02:** new window interface (LabWeb beta 2.7) with corrections to file import and export, autosave, and the Stop button. Work autosaved by the former interface is not shown in the new one, but project files saved with "Export project" can be imported. The manuals still show the former interface. The former version remains in the commit history.
+**Version 5.0.0 (2027-01-03):** all LabWeb programs now share one version number and the new window interface is the official one. Calculated results are unchanged. The manuals were rewritten for this version. File names are fixed from now on and carry no version number. Project files of earlier versions can be imported. Earlier versions remain in the commit history.
 
 ## Quick start
 
@@ -19,7 +19,7 @@ User manual: [PDF](SAS_User_Manual_EN.pdf) · [Word](SAS_User_Manual_EN.docx)
 
 ## 繁體中文
 
-**2027-01-02 更新**：改為新的視窗介面（LabWeb beta 2.7），並修正檔案匯入與匯出、自動存檔及停止按鈕的問題。舊介面自動存檔的內容不會出現在新介面；用「匯出專案」存下的專案檔可以匯入。使用手冊仍是舊介面的畫面。舊版保留在版本紀錄（commit history）中。
+**5.0.0 版（2027-01-03）**：LabWeb 各程式統一版本號，新的視窗介面成為正式版，計算結果不變。使用手冊已依這一版改寫。檔名從這一版起固定，不含版本號。舊版的專案檔可以匯入。舊版保留在版本紀錄（commit history）中。
 
 分析 SAXS 與 SANS 數據：自動診斷、SasView 模型擬合（含粒徑分布、結構因子與解析度）、多組數據序列擬合、3D 示意圖與報告。
 
